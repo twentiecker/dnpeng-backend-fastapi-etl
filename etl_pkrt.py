@@ -86,8 +86,8 @@ try:
     # 1. Truncate table + reset id
     # =========================
     print("Add table PKRT...")
-    # cur.execute("TRUNCATE TABLE pkrt RESTART IDENTITY;")
-    # conn.commit()
+    cur.execute("TRUNCATE TABLE pkrt RESTART IDENTITY;")
+    conn.commit()
 
     # =========================
     # 2. Proses semua sheet otomatis

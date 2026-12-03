@@ -82,7 +82,7 @@ cur = conn.cursor()
 
 try:
     print("Add table PKLNPRT...")
-    
+
     # Sesuaikan daftar sheet dengan isi file Excel PKLNPRT kamu
     all_sheets = ["Nilai PKLNPRT Bulanan", "Nilai PKLNPRT Triwulanan"]
 

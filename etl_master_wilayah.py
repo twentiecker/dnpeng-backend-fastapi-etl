@@ -24,7 +24,6 @@ def process_sheet(file_path, sheet_name):
             df.columns[2]: "kode_kako",
             df.columns[3]: "nama_kako",
         },
-
     )
 
     df["kode_prov"] = df["kode_prov"].astype(str).str.strip()

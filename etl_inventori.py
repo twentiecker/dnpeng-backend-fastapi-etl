@@ -82,7 +82,7 @@ cur = conn.cursor()
 
 try:
     print("Add table INVENTORI...")
-    
+
     # Sesuaikan daftar sheet dengan isi file Excel INVENTORI kamu
     all_sheets = ["Nilai INVENTORI Bulanan", "Nilai INVENTORI Triwulanan"]
 
