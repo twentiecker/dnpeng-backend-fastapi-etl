@@ -88,68 +88,68 @@ def process_sheet(file_path, sheet_name):
 # =========================
 # Main ETL
 # =========================
-file_path = "data/pdb_final_input.xlsx"
+file_path = "data/pdb_dummy.xlsx"
 
-# DATABASE_URL = os.getenv(
-#     "DATABASE_URL", "postgresql://dnpeng:dnpeng7240@localhost:5432/dnpeng_db"
-# )
+DATABASE_URL = os.getenv(
+    "DATABASE_URL", "postgresql://postgres:rayy19@localhost:5432/dnpeng_db"
+)
 
-# conn = psycopg2.connect(DATABASE_URL)
-# cur = conn.cursor()
+conn = psycopg2.connect(DATABASE_URL)
+cur = conn.cursor()
 
 try:
     # =========================
     # 1. Truncate table + reset id
     # =========================
     print("Add table PDB...")
-    # cur.execute("TRUNCATE TABLE pdb RESTART IDENTITY;")
-    # conn.commit()
+    cur.execute("TRUNCATE TABLE pdb RESTART IDENTITY;")
+    conn.commit()
 
     # =========================
     # 2. Proses semua sheet otomatis
     # =========================
     all_sheets = ["ADHB", "ADHK"]
 
-    # insert_query = """
-    # INSERT INTO pdb
-    # (kode, deskripsi, satuan, jenis, konversi, tahun, freq, period, nilai, created_at, kode_wilayah)
-    # VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)
-    # """
+    insert_query = """
+    INSERT INTO pdb
+    (kode, deskripsi, satuan, jenis, konversi, tahun, freq, period, nilai, created_at, kode_wilayah)
+    VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)
+    """
 
     total_rows = 0
 
     for sheet in all_sheets:
         df_long = process_sheet(file_path, sheet)
 
-        # for _, row in df_long.iterrows():
-        #     cur.execute(
-        #         insert_query,
-        #         (
-        #             row["kode"],
-        #             row["deskripsi"],
-        #             row["satuan"],
-        #             row["jenis"],
-        #             row["konversi"],
-        #             row["tahun"],
-        #             row["freq"],
-        #             row["period"],
-        #             row["nilai"],
-        #             row["created_at"],
-        #             row["kode_wilayah"],
-        #         ),
-        #     )
+        for _, row in df_long.iterrows():
+            cur.execute(
+                insert_query,
+                (
+                    row["kode"],
+                    row["deskripsi"],
+                    row["satuan"],
+                    row["jenis"],
+                    row["konversi"],
+                    row["tahun"],
+                    row["freq"],
+                    row["period"],
+                    row["nilai"],
+                    row["created_at"],
+                    row["kode_wilayah"],
+                ),
+            )
 
         total_rows += len(df_long)
-        # conn.commit()
+        conn.commit()
         print(f"{sheet} selesai ({len(df_long)} rows)")
         print(df_long)
 
     print(f"\nSemua data berhasil dimasukkan ({total_rows} rows)")
 
 except Exception as e:
-    # conn.rollback()
+    conn.rollback()
     print("ERROR:", e)
 
-# finally:
-#     cur.close()
-#     conn.close()
+finally:
+    cur.close()
+    conn.close()
